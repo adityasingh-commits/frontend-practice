@@ -1,0 +1,60 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+
+}
+
+main{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    gap: 5px;
+    
+
+    section{
+        background-size: cover;
+        background-position: center;
+        height: 100%;
+        flex-grow: 1;
+        background-color: red;
+        transition: cubic-bezier(0.19, 1, 0.22, 1);
+        cursor: pointer;
+        
+    }
+
+    section:hover{
+        flex-grow: 2;
+    }
+
+    section:nth-child(1){
+        background-image: url(https://i.pinimg.com/1200x/71/92/db/7192db9d2d73fe6e3d470a94e3ed611c.jpg);
+
+    }
+
+     section:nth-child(2){
+        background-image: url(https://i.pinimg.com/1200x/69/a8/52/69a852fbdc81c67a55808e0721414301.jpg);
+
+    }
+
+     section:nth-child(3){
+        background-image: url(https://i.pinimg.com/736x/a9/96/22/a9962266dc98aa6b9beb0e9c3c3b7316.jpg);
+
+    }
+
+     section:nth-child(4){
+        background-image: url(https://i.pinimg.com/1200x/76/9c/48/769c48a3b1c26d4e07043fd518092d01.jpg);
+
+    }
+
+     section:nth-child(5){
+        background-image: url(https://i.pinimg.com/1200x/9c/71/9f/9c719fa4fc5327357d359565a542cb0e.jpg);
+
+    }
+}

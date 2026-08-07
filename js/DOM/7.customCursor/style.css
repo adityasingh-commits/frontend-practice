@@ -1,0 +1,28 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    color: #fff;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+body{
+    background-color: black;
+    cursor: none;
+}
+#main{
+    background-color: black;
+    height: 100%;
+    width: 100%;
+}
+
+#cursor{
+    height: 40px;
+    position: absolute;
+    /* rotate: 21deg;
+    transform: translate(-40%,-6%) */
+}
