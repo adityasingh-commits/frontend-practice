@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Note Card Stack</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Remix Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- ================= FORM ================= -->
+
+    <div class="form-container">
+
+        <h2>New Call</h2>
+
+        <form>
+
+            <label>Image URL</label>
+            <input required
+                type="text"
+                placeholder="https://example.com/photo.jpg"
+            >
+
+            <label>Full Name</label>
+            <input required
+                type="text"
+                placeholder="Enter full name"
+            >
+
+            <label>Home Town</label>
+            <input required
+                type="text"
+                placeholder="Enter home town"
+            >
+
+            <label>Purpose</label>
+            <input required
+                type="text"
+                placeholder="e.g., Quick appointment note"
+            >
+
+            <!-- Category -->
+
+            <label>Category</label>
+
+            <div class="category-container">
+
+                <label class="category emergency">
+                    <input type="radio" name="category" value="emergency">
+                    <span>Emergency</span>
+                </label>
+
+                <label class="category important">
+                    <input type="radio" name="category" value="important">
+                    <span>Important</span>
+                </label>
+
+                <label class="category urgent">
+                    <input type="radio" name="category" value="urgent">
+                    <span>Urgent</span>
+                </label>
+
+                <label class="category no-rush">
+                    <input type="radio" name="category" value="no-rush">
+                    <span>No Rush</span>
+                </label>
+
+            </div required>
+
+            <button type="submit" class="submitForm">
+                Create Note
+            </button>
+
+        </form>
+
+        <button class="closeForm">
+            Close
+        </button>
+
+    </div>
+
+
+    <!-- ================= NOTE STACK ================= -->
+
+    <div class="note-container">
+
+        <!-- Left buttons -->
+
+        <div class="left-icon">
+
+            <button id="add-note">
+                <i class="ri-add-line"></i>
+            </button>
+
+            <button>
+                <i class="ri-arrow-up-line"></i>
+            </button>
+
+            <button>
+                <i class="ri-arrow-down-line"></i>
+            </button>
+
+        </div>
+
+
+        <!-- Cards -->
+
+        <div class="stack">
+
+            <!-- Back card
+
+            <div class="note-card card-3"></div>
+
+            <div class="note-card card-2"></div>
+
+
+            <!-- Main card 
+
+            <div class="note-card card-1">
+
+                <div class="profile-image">
+                    <img
+                        src="https://i.pravatar.cc/100?img=47"
+                        alt="Profile"
+                    >
+                </div>
+
+                <h2>Fatima Uma</h2>
+
+                <div class="details">
+
+                    <div>
+                        <span>Home town</span>
+                        <strong>Singapore</strong>
+                    </div>
+
+                    <div>
+                        <span>Bookings</span>
+                        <strong>3 times</strong>
+                    </div>
+
+                </div>
+
+                <div class="card-buttons">
+
+                    <button class="call-btn">
+                        <i class="ri-phone-line"></i>
+                        Call
+                    </button>
+
+                    <button class="message-btn">
+                        Message
+                    </button>
+
+                </div>
+
+            </div> -->
+
+        </div>
+
+
+        <!-- Right color buttons -->
+
+        <div class="right-colors">
+
+            <span class="dot black"></span>
+
+            <span class="dot purple"></span>
+
+            <span class="dot orange"></span>
+
+            <span class="dot teal"></span>
+
+        </div>
+
+    </div>
+
+
+    <script src="scriptR.js"></script>
+
+</body>
+
+</html>

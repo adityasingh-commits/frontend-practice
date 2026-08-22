@@ -1,0 +1,716 @@
+/* =========================================
+   BASIC RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background-color: #f8f8f8;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: #111;
+
+    position: relative;
+}
+
+
+/* =========================================
+   FORM CONTAINER
+========================================= */
+
+.form-container {
+    width: 435px;
+    height: 620px;
+
+    background-color: white;
+
+    padding: 28px 22px;
+
+    border-radius: 18px;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 100;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    display: none;
+}
+
+
+/* Heading */
+
+.form-container h2 {
+
+    font-size: 21px;
+
+    margin-bottom: 20px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-container form {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* Labels */
+
+.form-container form > label {
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    margin-bottom: 7px;
+
+    color: #333;
+}
+
+
+/* Inputs */
+
+.form-container input[type="text"] {
+
+    width: 100%;
+
+    height: 35px;
+
+    border: 1px solid #e3e3e3;
+
+    border-radius: 12px;
+
+    padding: 0 13px;
+
+    font-size: 13px;
+
+    outline: none;
+
+    margin-bottom: 16px;
+
+    transition: 0.2s;
+}
+
+
+.form-container input[type="text"]:focus {
+
+    border-color: #aaa;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+
+
+.form-container input::placeholder {
+
+    color: #999;
+}
+
+
+/* =========================================
+   CATEGORY
+========================================= */
+
+.category-container {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 22px;
+}
+
+
+.category {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    margin: 0 !important;
+
+    transition: 0.2s;
+}
+
+
+/* Checkbox */
+
+.category input {
+
+    width: 12px;
+
+    height: 12px;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* Emergency */
+
+.emergency {
+
+    color: #d95353;
+
+    border: 1px solid #d95353;
+
+    background-color: white;
+}
+
+
+/* Important */
+
+.important {
+
+    color: #d98b32;
+
+    border: 1px solid #d98b32;
+
+    background-color: white;
+}
+
+
+/* Urgent */
+
+.urgent {
+
+    color: #7650a7;
+
+    border: 1px solid #7650a7;
+
+    background-color: white;
+}
+
+
+/* No Rush */
+
+.no-rush {
+
+    color: #555;
+
+    border: 1px solid #aaa;
+
+    background-color: white;
+}
+
+.emergency input[type="radio"] {
+    accent-color: #ff4d55;
+}
+
+.important input[type="radio"] {
+    accent-color: #f39a3d;
+}
+
+.urgent input[type="radio"] {
+    accent-color: #8e5ac7;
+}
+
+.no-rush input[type="radio"] {
+    accent-color: #555;
+}
+
+.category:hover {
+
+    background-color: #f5f5f5;
+}
+
+
+/* =========================================
+   CREATE NOTE BUTTON
+========================================= */
+
+.submitForm{
+
+    width: 100%;
+
+    height: 40px;
+
+    border: none;
+
+    border-radius: 20px;
+
+    background-color: #171717;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.create-note:hover {
+
+    background-color: #333;
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.closeForm {
+
+    width: 100%;
+
+    height: 36px;
+
+    margin-top: 9px;
+
+    border: none;
+
+    border-radius: 20px;
+
+    background-color: #ff4d55;
+
+    color: white;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.closeForm:hover {
+
+    background-color: #e63d45;
+}
+
+
+/* =========================================
+   NOTE CONTAINER
+========================================= */
+
+.note-container {
+
+    width: 650px;
+
+    height: 400px;
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =========================================
+   LEFT ICONS
+========================================= */
+
+.left-icon {
+
+    position: absolute;
+
+    left: 45px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+
+.left-icon button {
+
+    width: 48px;
+
+    height: 48px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background-color: white;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.08);
+
+    font-size: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.left-icon button:hover {
+
+    transform: scale(1.08);
+
+    background-color: #f5f5f5;
+}
+
+
+/* =========================================
+   CARD STACK
+========================================= */
+
+.stack {
+
+    width: 390px;
+
+    height: 300px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =========================================
+   COMMON CARD
+========================================= */
+
+.note-card {
+
+    width: 390px;
+
+    height: 280px;
+
+    position: absolute;
+
+    border-radius: 18px;
+
+    background-color: white;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Back card */
+
+.card-3 {
+
+    transform: translateY(20px) scale(0.92);
+
+    opacity: 0.45;
+
+    z-index: 1;
+}
+
+
+/* Middle card */
+
+.card-2 {
+
+    transform: translateY(10px) scale(0.96);
+
+    opacity: 0.7;
+
+    z-index: 2;
+}
+
+
+/* Main card */
+
+.card-1 {
+
+    z-index: 3;
+
+    padding: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+
+/* =========================================
+   PROFILE IMAGE
+========================================= */
+
+.profile-image {
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    margin-bottom: 18px;
+}
+
+
+.profile-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* =========================================
+   CARD TITLE
+========================================= */
+
+.card-1 h2 {
+
+    font-size: 23px;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   CARD DETAILS
+========================================= */
+
+.details {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.details div {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+
+.details span {
+
+    color: #666;
+
+    font-size: 14px;
+}
+
+
+.details strong {
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    color: #555;
+}
+
+
+/* =========================================
+   CARD BUTTONS
+========================================= */
+
+.card-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.card-buttons button {
+
+    border: none;
+
+    padding: 9px 16px;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* Call */
+
+.call-btn {
+
+    background-color: #000;
+
+    color: white;
+}
+
+
+.call-btn i {
+
+    margin-right: 5px;
+}
+
+
+/* Message */
+
+.message-btn {
+
+    background-color: #eeeeee;
+
+    color: #222;
+}
+
+
+/* =========================================
+   RIGHT COLORS
+========================================= */
+
+.right-colors {
+
+    position: absolute;
+
+    right: 55px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+
+.dot {
+
+    width: 26px;
+
+    height: 26px;
+
+    border-radius: 50%;
+
+    display: block;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.dot:hover {
+
+    transform: scale(1.15);
+}
+
+
+/* Colors */
+
+.black {
+
+    background-color: #000;
+}
+
+
+.purple {
+
+    background-color: #9b4de5;
+}
+
+
+.orange {
+
+    background-color: #ff963f;
+}
+
+
+.teal {
+
+    background-color: #18b5a3;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .form-container {
+
+        width: 90%;
+
+        max-width: 430px;
+    }
+
+    .note-container {
+
+        width: 100%;
+
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+}
