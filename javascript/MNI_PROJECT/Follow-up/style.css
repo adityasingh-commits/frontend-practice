@@ -50,7 +50,9 @@ body {
 }
 
 
-/* Heading */
+/* =========================================
+   FORM HEADING
+========================================= */
 
 .form-container h2 {
 
@@ -74,7 +76,9 @@ body {
 }
 
 
-/* Labels */
+/* =========================================
+   LABELS
+========================================= */
 
 .form-container form > label {
 
@@ -88,7 +92,9 @@ body {
 }
 
 
-/* Inputs */
+/* =========================================
+   INPUTS
+========================================= */
 
 .form-container input[type="text"] {
 
@@ -167,8 +173,6 @@ body {
 }
 
 
-/* Checkbox */
-
 .category input {
 
     width: 12px;
@@ -181,7 +185,9 @@ body {
 }
 
 
-/* Emergency */
+/* =========================================
+   CATEGORY COLORS
+========================================= */
 
 .emergency {
 
@@ -193,8 +199,6 @@ body {
 }
 
 
-/* Important */
-
 .important {
 
     color: #d98b32;
@@ -204,8 +208,6 @@ body {
     background-color: white;
 }
 
-
-/* Urgent */
 
 .urgent {
 
@@ -217,8 +219,6 @@ body {
 }
 
 
-/* No Rush */
-
 .no-rush {
 
     color: #555;
@@ -228,21 +228,30 @@ body {
     background-color: white;
 }
 
+
+/* =========================================
+   RADIO COLORS
+========================================= */
+
 .emergency input[type="radio"] {
     accent-color: #ff4d55;
 }
+
 
 .important input[type="radio"] {
     accent-color: #f39a3d;
 }
 
+
 .urgent input[type="radio"] {
     accent-color: #8e5ac7;
 }
 
+
 .no-rush input[type="radio"] {
     accent-color: #555;
 }
+
 
 .category:hover {
 
@@ -254,7 +263,7 @@ body {
    CREATE NOTE BUTTON
 ========================================= */
 
-.submitForm{
+.submitForm {
 
     width: 100%;
 
@@ -278,7 +287,7 @@ body {
 }
 
 
-.create-note:hover {
+.submitForm:hover {
 
     background-color: #333;
 }
@@ -441,24 +450,38 @@ body {
 
     box-shadow:
         0 10px 25px rgba(0, 0, 0, 0.08);
+
+    padding: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    transition: transform 0.4s ease, opacity 0.4s ease, z-index 0s;
 }
 
 
-/* Back card */
+/* =========================================
+   CARD STACK USING NTH-CHILD
+========================================= */
 
-.card-3 {
+/* Newest / top card */
 
-    transform: translateY(20px) scale(0.92);
+.note-card:nth-child(1) {
 
-    opacity: 0.45;
+    transform: translateY(0) scale(1);
 
-    z-index: 1;
+    opacity: 1;
+
+    z-index: 3;
 }
 
 
-/* Middle card */
+/* Second newest card */
 
-.card-2 {
+.note-card:nth-child(2) {
 
     transform: translateY(10px) scale(0.96);
 
@@ -468,19 +491,29 @@ body {
 }
 
 
-/* Main card */
+/* Third newest card */
 
-.card-1 {
+.note-card:nth-child(3) {
 
-    z-index: 3;
+    transform: translateY(20px) scale(0.92);
 
-    padding: 25px;
+    opacity: 0.45;
 
-    display: flex;
+    z-index: 1;
+}
 
-    flex-direction: column;
 
-    align-items: flex-start;
+/* Cards after the third */
+
+.note-card:nth-child(n + 4) {
+
+    transform: translateY(20px) scale(0.92);
+
+    opacity: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
 }
 
 
@@ -516,7 +549,7 @@ body {
    CARD TITLE
 ========================================= */
 
-.card-1 h2 {
+.note-card h2 {
 
     font-size: 23px;
 
@@ -598,7 +631,9 @@ body {
 }
 
 
-/* Call */
+/* =========================================
+   CALL BUTTON
+========================================= */
 
 .call-btn {
 
@@ -614,7 +649,9 @@ body {
 }
 
 
-/* Message */
+/* =========================================
+   MESSAGE BUTTON
+========================================= */
 
 .message-btn {
 
@@ -668,7 +705,9 @@ body {
 }
 
 
-/* Colors */
+/* =========================================
+   COLORS
+========================================= */
 
 .black {
 

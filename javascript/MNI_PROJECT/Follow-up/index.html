@@ -2,88 +2,180 @@
 <html lang="en">
 
 <head>
+
+    <!-- Browser ko batata hai ki characters UTF-8 format mein hain -->
     <meta charset="UTF-8">
+
+    <!-- Website ko mobile/responsive devices par properly scale karta hai -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Browser tab mein website ka title -->
     <title>Note Card Stack</title>
 
+    <!-- External CSS file ko HTML ke saath connect kar rahe hain -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Remix Icons -->
+
+    <!-- =========================================
+         REMIX ICONS
+         Ye library hume ready-made icons provide karti hai
+    ========================================== -->
+
     <link
         href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
         rel="stylesheet"
     >
+
 </head>
+
 
 <body>
 
-    <!-- ================= FORM ================= -->
+
+    <!-- =========================================
+         FORM SECTION
+         Yahan user ek naya follow-up/call note create karega
+    ========================================== -->
 
     <div class="form-container">
 
+        <!-- Form ka heading -->
         <h2>New Call</h2>
+
 
         <form>
 
+            <!-- User ki profile image ka URL -->
             <label>Image URL</label>
-            <input required
+
+            <input
+                required
                 type="text"
                 placeholder="https://example.com/photo.jpg"
             >
 
+
+            <!-- User ka full name -->
             <label>Full Name</label>
-            <input required
+
+            <input
+                required
                 type="text"
                 placeholder="Enter full name"
             >
 
+
+            <!-- User ka home town -->
             <label>Home Town</label>
-            <input required
+
+            <input
+                required
                 type="text"
                 placeholder="Enter home town"
             >
 
+
+            <!-- Follow-up ka purpose -->
             <label>Purpose</label>
-            <input required
+
+            <input
+                required
                 type="text"
                 placeholder="e.g., Quick appointment note"
             >
 
-            <!-- Category -->
+
+            <!-- =========================================
+                 CATEGORY SECTION
+                 User follow-up ki priority/category select karega
+            ========================================== -->
 
             <label>Category</label>
 
+
             <div class="category-container">
 
+
+                <!-- Emergency category -->
                 <label class="category emergency">
-                    <input type="radio" name="category" value="emergency">
+
+                    <!--
+                        Sabhi radio buttons ka same "name" hai,
+                        isliye ek time par sirf ek category select hogi.
+                    -->
+                    <input
+                        type="radio"
+                        name="category"
+                        value="emergency"
+                    >
+
                     <span>Emergency</span>
+
                 </label>
 
+
+                <!-- Important category -->
                 <label class="category important">
-                    <input type="radio" name="category" value="important">
+
+                    <input
+                        type="radio"
+                        name="category"
+                        value="important"
+                    >
+
                     <span>Important</span>
+
                 </label>
 
+
+                <!-- Urgent category -->
                 <label class="category urgent">
-                    <input type="radio" name="category" value="urgent">
+
+                    <input
+                        type="radio"
+                        name="category"
+                        value="urgent"
+                    >
+
                     <span>Urgent</span>
+
                 </label>
 
+
+                <!-- No Rush category -->
                 <label class="category no-rush">
-                    <input type="radio" name="category" value="no-rush">
+
+                    <input
+                        type="radio"
+                        name="category"
+                        value="no-rush"
+                    >
+
                     <span>No Rush</span>
+
                 </label>
 
-            </div required>
+            </div>
 
-            <button type="submit" class="submitForm">
+
+            <!--
+                Form submit karne ke liye button.
+                JavaScript mein submit event isi form par handle hoga.
+            -->
+            <button
+                type="submit"
+                class="submitForm"
+            >
                 Create Note
             </button>
 
         </form>
 
+
+        <!--
+            Form ko close karne ke liye button.
+            JavaScript mein is button par click event lagaya gaya hai.
+        -->
         <button class="closeForm">
             Close
         </button>
@@ -91,95 +183,165 @@
     </div>
 
 
-    <!-- ================= NOTE STACK ================= -->
+
+    <!-- =========================================
+         NOTE CONTAINER
+         Iske andar left buttons, card stack
+         aur right-side color buttons hain.
+    ========================================== -->
 
     <div class="note-container">
 
-        <!-- Left buttons -->
+
+        <!-- =========================================
+             LEFT SIDE BUTTONS
+        ========================================== -->
 
         <div class="left-icon">
 
+
+            <!--
+                Add button:
+                Isko click karne par New Call form open hoga.
+            -->
             <button id="add-note">
+
                 <i class="ri-add-line"></i>
+
             </button>
 
-            <button>
+
+            <!--
+                Up button:
+                Card stack mein next card ko upar/front
+                laane ke liye use hoga.
+            -->
+            <button id="upBtn">
+
                 <i class="ri-arrow-up-line"></i>
+
             </button>
 
-            <button>
+
+            <!--
+                Down button:
+                Card stack mein previous card ko front par
+                laane ke liye use hoga.
+            -->
+            <button id="downBtn">
+
                 <i class="ri-arrow-down-line"></i>
+
             </button>
 
         </div>
 
 
-        <!-- Cards -->
+
+        <!-- =========================================
+             CARD STACK
+             JavaScript dynamically cards create karke
+             is container ke andar add karega.
+        ========================================== -->
 
         <div class="stack">
 
-            <!-- Back card
+            <!--
+                Pehle yahan static cards banaye gaye the,
+                lekin ab cards JavaScript se dynamically
+                generate ho rahe hain.
 
+                Isliye ye HTML cards commented out hain.
+            -->
+
+
+            <!--
             <div class="note-card card-3"></div>
 
             <div class="note-card card-2"></div>
 
 
-            <!-- Main card 
-
             <div class="note-card card-1">
 
                 <div class="profile-image">
+
                     <img
                         src="https://i.pravatar.cc/100?img=47"
                         alt="Profile"
                     >
+
                 </div>
 
+
                 <h2>Fatima Uma</h2>
+
 
                 <div class="details">
 
                     <div>
+
                         <span>Home town</span>
+
                         <strong>Singapore</strong>
+
                     </div>
 
+
                     <div>
+
                         <span>Bookings</span>
+
                         <strong>3 times</strong>
+
                     </div>
 
                 </div>
+
 
                 <div class="card-buttons">
 
                     <button class="call-btn">
+
                         <i class="ri-phone-line"></i>
+
                         Call
+
                     </button>
 
+
                     <button class="message-btn">
+
                         Message
+
                     </button>
 
                 </div>
 
-            </div> -->
+            </div>
+            -->
 
         </div>
 
 
-        <!-- Right color buttons -->
+
+        <!-- =========================================
+             RIGHT SIDE COLOR BUTTONS
+             Ye future mein cards ki category/color
+             change karne ke kaam aa sakte hain.
+        ========================================== -->
 
         <div class="right-colors">
 
+            <!-- Black color option -->
             <span class="dot black"></span>
 
+            <!-- Purple color option -->
             <span class="dot purple"></span>
 
+            <!-- Orange color option -->
             <span class="dot orange"></span>
 
+            <!-- Teal color option -->
             <span class="dot teal"></span>
 
         </div>
@@ -187,6 +349,13 @@
     </div>
 
 
+
+    <!--
+        JavaScript file ko HTML ke end mein load kar rahe hain.
+
+        Isse pehle HTML ke saare elements load ho jaate hain,
+        phir JavaScript un elements ko easily select kar sakta hai.
+    -->
     <script src="scriptR.js"></script>
 
 </body>
