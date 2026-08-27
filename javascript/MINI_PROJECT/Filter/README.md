@@ -56,7 +56,7 @@ Superhero-Search-Cards/
 
 ### Main Interface
 
-> Add your project screenshot here.
+
 
 
 
